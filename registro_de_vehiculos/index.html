@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-secondary-fixed-variant": "#783200",
+                    "outline-variant": "#c5c6cd",
+                    "on-primary-fixed": "#111c2d",
+                    "on-tertiary-container": "#8191a9",
+                    "inverse-primary": "#bcc7de",
+                    "on-primary-container": "#8590a6",
+                    "on-error": "#ffffff",
+                    "background": "#f7f9fb",
+                    "surface-container-low": "#f2f4f6",
+                    "primary-fixed": "#d8e3fb",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-surface-variant": "#45474c",
+                    "secondary": "#9d4300",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#5c2400",
+                    "on-surface": "#191c1e",
+                    "on-background": "#191c1e",
+                    "surface": "#f7f9fb",
+                    "primary": "#091426",
+                    "secondary-container": "#fd761a",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f7f9fb",
+                    "surface-container-high": "#e6e8ea",
+                    "on-secondary-fixed": "#341100",
+                    "primary-container": "#1e293b",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "surface-tint": "#545f73",
+                    "surface-variant": "#e0e3e5",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#ffb690",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#75777d",
+                    "tertiary": "#041528",
+                    "inverse-surface": "#2d3133",
+                    "tertiary-container": "#1a2a3e",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container": "#eceef0",
+                    "secondary-fixed": "#ffdbca",
+                    "tertiary-fixed": "#d3e4fe",
+                    "primary-fixed-dim": "#bcc7de",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "surface-dim": "#d8dadc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "xl": "40px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "xs": "4px",
+                    "container-max": "1440px",
+                    "base": "4px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display": ["Inter"],
+                    "mono-data": ["monospace"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .vehicle-table-container { scrollbar-width: thin; }
+        .vehicle-table-container::-webkit-scrollbar { width: 6px; }
+        .vehicle-table-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-[240px] bg-surface border-r border-outline-variant flex flex-col h-full py-lg z-50">
+<div class="px-md mb-xl">
+<h1 class="font-display text-display text-primary uppercase tracking-tight">AUTO-PRECISION</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Service Center</p>
+</div>
+<nav class="flex-1 space-y-xs px-sm">
+<!-- Dashboard -->
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- Clientes -->
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Clientes</span>
+</a>
+<!-- Vehículos (Active) -->
+<a class="flex items-center gap-md px-md py-sm bg-secondary-container text-on-secondary-container border-l-4 border-secondary opacity-90 scale-[0.99] duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span class="font-label-md text-label-md">Vehículos</span>
+</a>
+<!-- OT -->
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="build_circle">build_circle</span>
+<span class="font-label-md text-label-md">OT</span>
+</a>
+<!-- Inventario -->
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventario</span>
+</a>
+<!-- Facturación -->
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-md text-label-md">Facturación</span>
+</a>
+</nav>
+<div class="px-md mt-auto pt-lg">
+<button class="w-full bg-secondary text-on-secondary font-label-md py-md rounded-lg flex items-center justify-center gap-sm uppercase font-bold tracking-wider hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Work Order
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[240px] flex-1 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-240px)] h-16 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-lg z-40">
+<div class="flex items-center gap-lg flex-1">
+<div class="font-headline-lg text-headline-lg font-bold text-primary">Workshop OS</div>
+<div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-secondary rounded-lg">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-xl pr-md py-xs bg-surface-container-low border-none rounded-lg font-body-md focus:ring-0" id="vehicle-search" placeholder="Search by license plate..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md ml-lg">
+<button class="text-on-surface-variant hover:text-secondary transition-colors p-xs rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors p-xs rounded-full">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors p-xs rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-secondary flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="h-full w-full object-cover" data-alt="A professional headshot of a service advisor in a modern workshop environment. The lighting is crisp and cool, highlighting his professional attire and approachable demeanor. Behind him, the blurred background shows a clean, technologically advanced automotive service bay with soft navy and orange accents, conveying reliability and expertise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM-rwkG6j0hLfk5RiD2q8NQ8bOzlEzsdMcYO5muCqwz0190ID4QYluYpWfBuQHMTzcdnVlFgLxyW1xzxRPR1FKZ8D4GygF7_lPLCgnK7gQB1HpYu9lXr55U8A_2LduGdM19jZeuhfAZFIIcVgNbIdzk_1kkU-lvsPvQKmA2qdpNuju5adQ7X6ehOmR-YdLpMpQUvDCWi8wWk4T1CJQZ4IEOez-penk6kzhWFcMOuFio405n96dUzk4XLoT0-icOrHUsQJvdwT7BdY"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="mt-16 p-lg space-y-lg max-w-[1200px] mx-auto w-full">
+<!-- Hero Stats Section -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Total Fleet</span>
+<span class="material-symbols-outlined text-secondary opacity-50" data-icon="directions_car">directions_car</span>
+</div>
+<div class="mt-sm">
+<div class="font-display text-primary text-[32px] leading-tight">1,248</div>
+<div class="font-label-md text-label-md text-green-600 flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                            +3% vs last month
+                        </div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">In Workshop</span>
+<span class="material-symbols-outlined text-secondary opacity-50" data-icon="build">build</span>
+</div>
+<div class="mt-sm">
+<div class="font-display text-primary text-[32px] leading-tight">42</div>
+<div class="font-label-md text-label-md text-on-secondary-container">Capacity at 84%</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Avg. Year</span>
+<span class="material-symbols-outlined text-secondary opacity-50" data-icon="calendar_month">calendar_month</span>
+</div>
+<div class="mt-sm">
+<div class="font-display text-primary text-[32px] leading-tight">2019</div>
+<div class="font-label-md text-label-md text-on-surface-variant">Modern Portfolio</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg flex flex-col">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Out of Service</span>
+<span class="material-symbols-outlined text-secondary opacity-50" data-icon="no_driving">no_drinks</span>
+</div>
+<div class="mt-sm">
+<div class="font-display text-primary text-[32px] leading-tight">12</div>
+<div class="font-label-md text-label-md text-error">Requires Attention</div>
+</div>
+</div>
+</div>
+<!-- Table Section -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col">
+<div class="px-md py-sm bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-primary">Vehicle Registry</h2>
+<div class="flex gap-sm">
+<button class="bg-surface-container-lowest border border-outline-variant px-md py-xs rounded flex items-center gap-xs font-label-md hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                            Filter
+                        </button>
+<button class="bg-surface-container-lowest border border-outline-variant px-md py-xs rounded flex items-center gap-xs font-label-md hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                            Export
+                        </button>
+</div>
+</div>
+<div class="vehicle-table-container overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-md py-sm font-label-md text-primary uppercase">Placa</th>
+<th class="px-md py-sm font-label-md text-primary uppercase">Marca / Modelo</th>
+<th class="px-md py-sm font-label-md text-primary uppercase">Año</th>
+<th class="px-md py-sm font-label-md text-primary uppercase">Dueño</th>
+<th class="px-md py-sm font-label-md text-primary uppercase">Estado</th>
+<th class="px-md py-sm font-label-md text-primary uppercase">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="vehicle-table-body">
+<!-- Row 1 -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-md py-sm font-mono-data text-mono-data text-primary font-bold">ABC-1234</td>
+<td class="px-md py-sm">
+<div class="font-body-md font-semibold text-primary">Toyota Hilux</div>
+<div class="text-xs text-on-surface-variant">Diesel 2.8L</div>
+</td>
+<td class="px-md py-sm font-body-md text-on-surface-variant">2021</td>
+<td class="px-md py-sm font-body-md text-primary">Carlos Rodríguez</td>
+<td class="px-md py-sm">
+<span class="px-sm py-[2px] rounded bg-secondary-container text-on-secondary-container font-label-md text-[10px] uppercase font-bold">IN WORKSHOP</span>
+</td>
+<td class="px-md py-sm">
+<button class="text-on-surface-variant hover:text-secondary group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-md py-sm font-mono-data text-mono-data text-primary font-bold">XYZ-9876</td>
+<td class="px-md py-sm">
+<div class="font-body-md font-semibold text-primary">Ford Ranger</div>
+<div class="text-xs text-on-surface-variant">Raptor Edition</div>
+</td>
+<td class="px-md py-sm font-body-md text-on-surface-variant">2023</td>
+<td class="px-md py-sm font-body-md text-primary">Mariana López</td>
+<td class="px-md py-sm">
+<span class="px-sm py-[2px] rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-[10px] uppercase font-bold">OUT</span>
+</td>
+<td class="px-md py-sm">
+<button class="text-on-surface-variant hover:text-secondary group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-md py-sm font-mono-data text-mono-data text-primary font-bold">GHI-5544</td>
+<td class="px-md py-sm">
+<div class="font-body-md font-semibold text-primary">Honda CR-V</div>
+<div class="text-xs text-on-surface-variant">Hybrid AWD</div>
+</td>
+<td class="px-md py-sm font-body-md text-on-surface-variant">2020</td>
+<td class="px-md py-sm font-body-md text-primary">Juan Pérez</td>
+<td class="px-md py-sm">
+<span class="px-sm py-[2px] rounded bg-secondary-container text-on-secondary-container font-label-md text-[10px] uppercase font-bold">IN WORKSHOP</span>
+</td>
+<td class="px-md py-sm">
+<button class="text-on-surface-variant hover:text-secondary group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-md py-sm font-mono-data text-mono-data text-primary font-bold">JKL-0011</td>
+<td class="px-md py-sm">
+<div class="font-body-md font-semibold text-primary">Nissan Frontier</div>
+<div class="text-xs text-on-surface-variant">4x4 High</div>
+</td>
+<td class="px-md py-sm font-body-md text-on-surface-variant">2018</td>
+<td class="px-md py-sm font-body-md text-primary">Elena Martínez</td>
+<td class="px-md py-sm">
+<span class="px-sm py-[2px] rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-[10px] uppercase font-bold">OUT</span>
+</td>
+<td class="px-md py-sm">
+<button class="text-on-surface-variant hover:text-secondary group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-blue-50/30 transition-colors group">
+<td class="px-md py-sm font-mono-data text-mono-data text-primary font-bold">MNO-7788</td>
+<td class="px-md py-sm">
+<div class="font-body-md font-semibold text-primary">Chevrolet Silverado</div>
+<div class="text-xs text-on-surface-variant">Custom Trail Boss</div>
+</td>
+<td class="px-md py-sm font-body-md text-on-surface-variant">2022</td>
+<td class="px-md py-sm font-body-md text-primary">Roberto Sánchez</td>
+<td class="px-md py-sm">
+<span class="px-sm py-[2px] rounded bg-secondary-container text-on-secondary-container font-label-md text-[10px] uppercase font-bold">IN WORKSHOP</span>
+</td>
+<td class="px-md py-sm">
+<button class="text-on-surface-variant hover:text-secondary group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-md py-sm bg-surface-container-low border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-md text-on-surface-variant">Showing 5 of 1,248 vehicles</span>
+<div class="flex gap-xs">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-secondary bg-secondary-container text-on-secondary-container font-label-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-high font-label-md">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-high font-label-md">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Grid Cards for Selected Vehicles -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden group">
+<div class="h-40 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A rugged, dark grey off-road SUV parked inside a high-tech, modern automotive workshop. The scene is illuminated by dramatic overhead spotlights and soft ambient orange lighting reflecting off polished floors. The workshop environment features sleek cabinetry and organized tools, maintaining a professional and clean aesthetic consistent with the corporate modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsNsmtp1KYAEfSkmt5-0fXc2SY861N02X2JQfE04hSJDFyz7fsFy8OvUE816J1Ef-8kiIvJZsCrgxgXStdVdkAqERdZLCfpwYz1THASO_ucqoy5j-3e6NBPOk5cjb_CI_IHhDI-NjLwSIO2reifrTzj5U0V9olCG7XRwG_W9_rdk-5pvdEroTeIdK0RHbRNsuG_VIRvC1xijzlzJuDW5NtnMKuY3DOkZd3IsY3Dn6a4vgLXGmtjIquq5243VW--TxK8P0hmHopTy0"/>
+<div class="absolute top-sm left-sm px-sm py-xs bg-primary/90 text-white font-mono-data text-xs rounded">ABC-1234</div>
+</div>
+<div class="p-md space-y-sm">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-primary">Service Detail</h3>
+<span class="font-label-md text-secondary">ID #9942</span>
+</div>
+<p class="font-body-md text-on-surface-variant">Current Status: Brake System Overhaul. Expected completion today 5:00 PM.</p>
+<div class="flex gap-sm pt-sm">
+<button class="flex-1 bg-secondary text-on-secondary font-label-md py-xs rounded uppercase font-bold hover:opacity-90">View Log</button>
+<button class="px-md border border-outline-variant rounded hover:bg-surface-container-high"><span class="material-symbols-outlined text-primary" data-icon="history">history</span></button>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col justify-between">
+<div class="space-y-sm">
+<h3 class="font-headline-md text-primary">Vehicle Insights</h3>
+<div class="space-y-xs">
+<div class="flex justify-between items-center py-xs border-b border-outline-variant">
+<span class="font-label-md text-on-surface-variant">Maintenance Health</span>
+<span class="font-label-md text-green-600 font-bold">Optimal (92%)</span>
+</div>
+<div class="flex justify-between items-center py-xs border-b border-outline-variant">
+<span class="font-label-md text-on-surface-variant">Upcoming Service</span>
+<span class="font-label-md text-primary">Oil Change (1,200km)</span>
+</div>
+<div class="flex justify-between items-center py-xs">
+<span class="font-label-md text-on-surface-variant">Alerts</span>
+<span class="font-label-md text-error flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="report">report</span>
+                                    1 Critical Issue
+                                </span>
+</div>
+</div>
+</div>
+<div class="mt-md bg-surface-container-low p-sm rounded border-l-4 border-secondary">
+<p class="text-xs font-label-md text-on-surface-variant italic">"Vehicle requires spare parts for differential lock system. ETA for parts: 48h."</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple Search Filtering Logic
+        const searchInput = document.getElementById('vehicle-search');
+        const tableBody = document.getElementById('vehicle-table-body');
+        const rows = tableBody.getElementsByTagName('tr');
+
+        searchInput.addEventListener('keyup', function() {
+            const filter = searchInput.value.toUpperCase();
+            
+            for (let i = 0; i < rows.length; i++) {
+                const placaCell = rows[i].getElementsByTagName('td')[0];
+                if (placaCell) {
+                    const textValue = placaCell.textContent || placaCell.innerText;
+                    if (textValue.toUpperCase().indexOf(filter) > -1) {
+                        rows[i].style.display = "";
+                    } else {
+                        rows[i].style.display = "none";
+                    }
+                }
+            }
+        });
+
+        // Add mechanical focus effect to the search bar via manual class toggle if needed
+        // but Tailwind 'focus-within' on the container already handles it.
+    </script>
+</body></html>

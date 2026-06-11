@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Management | AutoPro Service</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        [data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        /* Custom scrollbar for data tables */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#545f73",
+                      "surface": "#f7f9fb",
+                      "on-secondary-fixed-variant": "#783200",
+                      "tertiary-container": "#1a2a3e",
+                      "primary-fixed-dim": "#bcc7de",
+                      "on-surface": "#191c1e",
+                      "secondary-container": "#fd761a",
+                      "on-secondary-fixed": "#341100",
+                      "inverse-on-surface": "#eff1f3",
+                      "tertiary-fixed": "#d3e4fe",
+                      "surface-variant": "#e0e3e5",
+                      "secondary": "#9d4300",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#e0e3e5",
+                      "primary-fixed": "#d8e3fb",
+                      "primary-container": "#1e293b",
+                      "surface-container-high": "#e6e8ea",
+                      "outline": "#75777d",
+                      "on-tertiary-fixed-variant": "#38485d",
+                      "inverse-primary": "#bcc7de",
+                      "on-primary-fixed-variant": "#3c475a",
+                      "on-tertiary-fixed": "#0b1c30",
+                      "secondary-fixed": "#ffdbca",
+                      "outline-variant": "#c5c6cd",
+                      "tertiary": "#041528",
+                      "on-primary-fixed": "#111c2d",
+                      "surface-dim": "#d8dadc",
+                      "on-tertiary-container": "#8191a9",
+                      "error-container": "#ffdad6",
+                      "background": "#f7f9fb",
+                      "on-background": "#191c1e",
+                      "tertiary-fixed-dim": "#b7c8e1",
+                      "on-error": "#ffffff",
+                      "primary": "#091426",
+                      "on-error-container": "#93000a",
+                      "surface-container-low": "#f2f4f6",
+                      "surface-container": "#eceef0",
+                      "on-secondary-container": "#5c2400",
+                      "surface-bright": "#f7f9fb",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#8590a6",
+                      "inverse-surface": "#2d3133",
+                      "error": "#ba1a1a",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb690",
+                      "on-surface-variant": "#45474c"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "xl": "40px",
+                      "lg": "24px",
+                      "container-max": "1440px",
+                      "xs": "4px",
+                      "gutter": "16px",
+                      "base": "4px",
+                      "md": "16px"
+              },
+              "fontFamily": {
+                      "display": ["Inter"],
+                      "body-md": ["Inter"],
+                      "mono-data": ["monospace"],
+                      "headline-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display": ["36px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                      "mono-data": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                      "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                      "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                      "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                      "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="flex min-h-screen bg-surface">
+<!-- SideNavBar Component -->
+<aside class="w-[240px] h-screen fixed left-0 top-0 bg-primary dark:bg-tertiary-container flex flex-col py-lg z-40">
+<div class="px-md mb-xl flex flex-col gap-xs">
+<h1 class="font-headline-md text-headline-md font-black text-on-primary">Workshop Admin</h1>
+<p class="font-label-md text-label-md text-on-primary/60">Service Center v2.0</p>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto px-sm custom-scrollbar">
+<!-- Nav Items based on JSON -->
+<a class="flex items-center gap-md px-md py-sm transition-all duration-200 ease-in-out text-on-primary-fixed-variant hover:bg-primary-container dark:hover:bg-tertiary rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-all duration-200 ease-in-out bg-secondary-container text-on-secondary-container font-bold rounded-lg m-sm" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span class="font-label-md text-label-md">Staff Management</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-all duration-200 ease-in-out text-on-primary-fixed-variant hover:bg-primary-container dark:hover:bg-tertiary rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Clients</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-all duration-200 ease-in-out text-on-primary-fixed-variant hover:bg-primary-container dark:hover:bg-tertiary rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+<span class="font-label-md text-label-md">Vehicles</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-all duration-200 ease-in-out text-on-primary-fixed-variant hover:bg-primary-container dark:hover:bg-tertiary rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+<span class="font-label-md text-label-md">Work Orders</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-all duration-200 ease-in-out text-on-primary-fixed-variant hover:bg-primary-container dark:hover:bg-tertiary rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-all duration-200 ease-in-out text-on-primary-fixed-variant hover:bg-primary-container dark:hover:bg-tertiary rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Billing</span>
+</a>
+</nav>
+<div class="mt-auto px-sm pt-lg border-t border-white/10">
+<a class="flex items-center gap-md px-md py-sm transition-all duration-200 ease-in-out text-on-primary-fixed-variant hover:bg-primary-container dark:hover:bg-tertiary rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm transition-all duration-200 ease-in-out text-on-primary-fixed-variant hover:bg-primary-container dark:hover:bg-tertiary rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[240px] flex-1 flex flex-col min-w-0">
+<!-- TopNavBar Component -->
+<header class="w-full h-16 sticky top-0 z-50 bg-surface-container-lowest dark:bg-surface-container-lowest border-b border-outline-variant dark:border-outline">
+<div class="flex items-center justify-between px-md max-w-container-max mx-auto h-full">
+<div class="flex items-center gap-lg">
+<span class="font-display text-display font-bold text-primary dark:text-primary-fixed-dim">AutoPro Service</span>
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-xl pr-md py-xs rounded bg-surface-container-low border-none text-body-md focus:ring-2 focus:ring-secondary/50 w-64" placeholder="Search orders or vehicles..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="bg-[#f97316] text-white px-md py-xs rounded font-bold uppercase text-label-md flex items-center gap-xs cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        New Order
+                    </button>
+<div class="flex gap-sm">
+<button class="p-xs text-outline hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-xs text-outline hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<img alt="Admin User Profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu2sLFImacMWPMaK4k5Nx6tD1as5Iitzda8U5QFW-KRRyO7JeWC6QvYrjxdXT9Z6o-7QDc_NDO1v39OJvdB5SgDsbD6QaA3EBpcXnmjdANaSnjLYTy-ox54efb-Yke8h7mtxpqjuJNBR7ySviHm1D9hTxpQ1AX7HfGfH1cBaAMsSopfHWqR9r26H_IDtyFerzr7ZhdJfmuJzNULqTU1g3cImQU013NmCB_gPjSpkdpYAj2C_SrPhgVhtVhovQN7pdtH6b-eaJYghA"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-lg max-w-container-max mx-auto w-full">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Staff Management</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Configure access and manage details for your workshop team.</p>
+</div>
+<button class="bg-[#f97316] text-white px-lg py-sm rounded font-bold uppercase text-label-md flex items-center justify-center gap-sm shadow-md hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                    Add New User
+                </button>
+</div>
+<!-- Dashboard Stats Row (Industrial Accent) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md mb-lg">
+<div class="bg-surface-container-lowest border border-outline-variant p-md flex justify-between items-start">
+<div>
+<p class="text-label-md text-on-surface-variant uppercase mb-xs">Total Staff</p>
+<h3 class="text-display font-display text-primary">24</h3>
+<p class="text-label-md text-[#15803d] flex items-center gap-1">+2 this month</p>
+</div>
+<span class="material-symbols-outlined text-[#f97316]/20 text-4xl" data-icon="badge">badge</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-md flex justify-between items-start">
+<div>
+<p class="text-label-md text-on-surface-variant uppercase mb-xs">Active Now</p>
+<h3 class="text-display font-display text-primary">18</h3>
+<p class="text-label-md text-on-surface-variant">On-site technicians</p>
+</div>
+<span class="material-symbols-outlined text-[#f97316]/20 text-4xl" data-icon="engineering">engineering</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-md flex justify-between items-start">
+<div>
+<p class="text-label-md text-on-surface-variant uppercase mb-xs">Role Distribution</p>
+<div class="flex gap-2 mt-xs">
+<span class="w-2 h-8 bg-primary" title="Admins"></span>
+<span class="w-2 h-8 bg-[#f97316]" title="Mechanics"></span>
+<span class="w-2 h-8 bg-on-tertiary-container" title="Reception"></span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#f97316]/20 text-4xl" data-icon="pie_chart">pie_chart</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-md flex justify-between items-start">
+<div>
+<p class="text-label-md text-on-surface-variant uppercase mb-xs">Pending Invites</p>
+<h3 class="text-display font-display text-primary">3</h3>
+<p class="text-label-md text-secondary">Awaiting confirmation</p>
+</div>
+<span class="material-symbols-outlined text-[#f97316]/20 text-4xl" data-icon="mail">mail</span>
+</div>
+</div>
+<!-- Controls: Search & Filter -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-t-lg p-md flex flex-wrap items-center gap-md">
+<div class="flex-1 min-w-[280px] relative group">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-[#f97316] opacity-0 group-focus-within:opacity-100 transition-opacity"></div>
+<input class="w-full pl-xl pr-md py-sm border-outline-variant focus:border-primary focus:ring-0 text-body-md" placeholder="Search by name, email or badge ID..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<select class="border-outline-variant text-body-md py-sm px-md focus:border-primary focus:ring-0">
+<option>All Roles</option>
+<option>Admin</option>
+<option>Mechanic</option>
+<option>Receptionist</option>
+</select>
+<select class="border-outline-variant text-body-md py-sm px-md focus:border-primary focus:ring-0">
+<option>All Status</option>
+<option>Active</option>
+<option>Inactive</option>
+</select>
+<button class="p-sm border border-outline-variant text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-surface-container-lowest border-x border-b border-outline-variant overflow-hidden">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full border-collapse text-left">
+<thead>
+<tr class="bg-[#f1f5f9] border-b border-outline-variant">
+<th class="px-md py-sm font-label-md text-label-md text-[#1e293b] uppercase">Staff Member</th>
+<th class="px-md py-sm font-label-md text-label-md text-[#1e293b] uppercase">Email</th>
+<th class="px-md py-sm font-label-md text-label-md text-[#1e293b] uppercase">Role</th>
+<th class="px-md py-sm font-label-md text-label-md text-[#1e293b] uppercase">Status</th>
+<th class="px-md py-sm font-label-md text-label-md text-[#1e293b] uppercase">Last Activity</th>
+<th class="px-md py-sm font-label-md text-label-md text-[#1e293b] uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-[#f0f9ff]/50 transition-colors group">
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">JD</div>
+<div>
+<p class="font-body-md text-body-md font-bold text-primary">John Doe</p>
+<p class="text-xs text-on-surface-variant font-mono-data">#STF-001</p>
+</div>
+</div>
+</td>
+<td class="px-md py-sm text-body-md text-on-surface-variant">john.doe@autopro.com</td>
+<td class="px-md py-sm">
+<span class="text-[10px] font-bold px-sm py-[2px] rounded-lg bg-primary text-white uppercase">Admin</span>
+</td>
+<td class="px-md py-sm">
+<span class="text-[10px] font-bold px-sm py-[2px] rounded bg-[#15803d]/10 text-[#15803d] uppercase">Active</span>
+</td>
+<td class="px-md py-sm text-body-md text-on-surface-variant">Today, 08:45 AM</td>
+<td class="px-md py-sm text-right">
+<div class="flex items-center justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-surface-container-high rounded text-[#1e293b]"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:bg-error-container/20 rounded text-error"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-[#f0f9ff]/50 transition-colors group">
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold">MS</div>
+<div>
+<p class="font-body-md text-body-md font-bold text-primary">Mike Smith</p>
+<p class="text-xs text-on-surface-variant font-mono-data">#STF-042</p>
+</div>
+</div>
+</td>
+<td class="px-md py-sm text-body-md text-on-surface-variant">mike.smith@autopro.com</td>
+<td class="px-md py-sm">
+<span class="text-[10px] font-bold px-sm py-[2px] rounded-lg bg-[#f97316] text-white uppercase">Mechanic</span>
+</td>
+<td class="px-md py-sm">
+<span class="text-[10px] font-bold px-sm py-[2px] rounded bg-[#15803d]/10 text-[#15803d] uppercase">Active</span>
+</td>
+<td class="px-md py-sm text-body-md text-on-surface-variant">Today, 07:12 AM</td>
+<td class="px-md py-sm text-right">
+<div class="flex items-center justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-surface-container-high rounded text-[#1e293b]"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:bg-error-container/20 rounded text-error"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-[#f0f9ff]/50 transition-colors group">
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-[#3b82f6]/20 text-[#1d4ed8] flex items-center justify-center font-bold">SR</div>
+<div>
+<p class="font-body-md text-body-md font-bold text-primary">Sarah Roberts</p>
+<p class="text-xs text-on-surface-variant font-mono-data">#STF-015</p>
+</div>
+</div>
+</td>
+<td class="px-md py-sm text-body-md text-on-surface-variant">sarah.r@autopro.com</td>
+<td class="px-md py-sm">
+<span class="text-[10px] font-bold px-sm py-[2px] rounded-lg bg-on-tertiary-container text-white uppercase">Receptionist</span>
+</td>
+<td class="px-md py-sm">
+<span class="text-[10px] font-bold px-sm py-[2px] rounded bg-outline-variant text-outline uppercase">Inactive</span>
+</td>
+<td class="px-md py-sm text-body-md text-on-surface-variant">2 days ago</td>
+<td class="px-md py-sm text-right">
+<div class="flex items-center justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-surface-container-high rounded text-[#1e293b]"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:bg-error-container/20 rounded text-error"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-[#f0f9ff]/50 transition-colors group">
+<td class="px-md py-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold">PK</div>
+<div>
+<p class="font-body-md text-body-md font-bold text-primary">Paul Kern</p>
+<p class="text-xs text-on-surface-variant font-mono-data">#STF-088</p>
+</div>
+</div>
+</td>
+<td class="px-md py-sm text-body-md text-on-surface-variant">paul.k@autopro.com</td>
+<td class="px-md py-sm">
+<span class="text-[10px] font-bold px-sm py-[2px] rounded-lg bg-[#f97316] text-white uppercase">Mechanic</span>
+</td>
+<td class="px-md py-sm">
+<span class="text-[10px] font-bold px-sm py-[2px] rounded bg-[#15803d]/10 text-[#15803d] uppercase">Active</span>
+</td>
+<td class="px-md py-sm text-body-md text-on-surface-variant">Today, 10:15 AM</td>
+<td class="px-md py-sm text-right">
+<div class="flex items-center justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-xs hover:bg-surface-container-high rounded text-[#1e293b]"><span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span></button>
+<button class="p-xs hover:bg-error-container/20 rounded text-error"><span class="material-symbols-outlined text-[20px]" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Pagination -->
+<div class="bg-surface-container-lowest border-x border-b border-outline-variant p-md flex items-center justify-between rounded-b-lg">
+<p class="text-label-md text-on-surface-variant">Showing 1-4 of 24 members</p>
+<div class="flex items-center gap-sm">
+<button class="p-xs border border-outline-variant rounded disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded bg-primary text-white text-label-md font-bold">1</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container-low text-label-md">2</button>
+<button class="w-8 h-8 rounded hover:bg-surface-container-low text-label-md">3</button>
+<button class="p-xs border border-outline-variant rounded">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Aesthetic Workshop Image Card (Bento Pattern) -->
+<div class="mt-lg grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="md:col-span-2 relative h-64 overflow-hidden rounded-xl group">
+<img alt="Workshop Environment" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A highly detailed professional automotive workshop interior with bright industrial lighting and modern mechanical equipment. Multiple hydraulic lifts are visible, each with high-end luxury vehicles in various states of service. The floors are impeccably clean polished concrete, reflecting the cool blue and vibrant orange accent colors of the AutoPro brand. The atmosphere is one of mechanical precision, efficiency, and high-tech automotive care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRDxcEYiSEosVbNdFNDKhBzuJpKe-DnQ-pibxIljamlzdtJRVncgT2mE9wJ8srB6OZWpAJtmNUrdkX8OohvFibrCSK_PNExUD5yAGWC_hXNhTLqVKZZx82DfoSXkzoBzi4hhMdBYw-hGt6AJg-AZqoDYaP-ESH9BihZUZHVr3COhG_N9Ne-5UaHsrAD_VQAA9kAz_n-2Hh874Fe3NJwtu2ehy3BN2xJ8Iik4l4aLvX0FXNAxvI62-TTAyOXEbOe8NTWgwhgqtmX6A"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex flex-col justify-end p-lg">
+<h4 class="text-white font-headline-md text-headline-md">Efficiency at Work</h4>
+<p class="text-white/80 font-body-md text-body-md">Empowering technicians with the best-in-class management tools.</p>
+</div>
+</div>
+<div class="bg-tertiary-container text-white p-lg flex flex-col justify-between rounded-xl">
+<span class="material-symbols-outlined text-secondary-container text-4xl mb-md" data-icon="verified_user">verified_user</span>
+<div>
+<h4 class="font-headline-md text-headline-md mb-xs">Role-Based Access</h4>
+<p class="text-on-tertiary-container font-body-md text-body-md">Ensure your data is secure by assigning specific permissions to each staff level. Admins have full control, while technicians focus on work orders.</p>
+</div>
+<button class="mt-md text-secondary-fixed font-bold flex items-center gap-xs hover:gap-sm transition-all text-label-md uppercase">
+                        View Security Logs
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for active scaling
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => button.classList.add('scale-95'));
+            button.addEventListener('mouseup', () => button.classList.remove('scale-95'));
+            button.addEventListener('mouseleave', () => button.classList.remove('scale-95'));
+        });
+
+        // Search highlight logic simulation
+        const searchInput = document.querySelector('input[type="text"]');
+        if (searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('ring-2', 'ring-secondary/20');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('ring-2', 'ring-secondary/20');
+            });
+        }
+    </script>
+</body></html>
