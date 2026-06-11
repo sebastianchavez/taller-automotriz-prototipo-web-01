@@ -152,18 +152,18 @@
         <span class="material-symbols-outlined text-[32px]">build</span>
       </div>
       <h1 class="font-display text-display text-primary uppercase tracking-tighter">AutoPro Service</h1>
-      <p class="font-body-lg text-on-surface-variant mt-xs">Workshop Administration Panel</p>
+      <p class="font-body-lg text-on-surface-variant mt-xs">Panel de administración del taller</p>
     </div>
     <!-- Login Card -->
     <div class="bg-surface-container-lowest border border-outline-variant p-xl shadow-sm rounded-none">
       <div class="mb-lg">
-        <h2 class="font-headline-lg text-primary">Welcome Back</h2>
-        <p class="font-body-md text-on-surface-variant">Access your service dashboard</p>
+        <h2 class="font-headline-lg text-primary">Bienvenido de nuevo</h2>
+        <p class="font-body-md text-on-surface-variant">Accede a tu panel de servicio</p>
       </div>
       <form class="space-y-lg" onsubmit="event.preventDefault();">
         <!-- Email Field -->
         <div class="space-y-xs">
-          <label class="font-label-md text-primary uppercase">Email Address</label>
+          <label class="font-label-md text-primary uppercase">Dirección de correo electrónico</label>
           <div class="relative border border-outline-variant mechanical-focus transition-all group">
             <span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary">mail</span>
             <input class="w-full py-md pl-[48px] pr-md bg-transparent border-none focus:ring-0 font-mono-data text-body-md" placeholder="admin@autopro.com" type="email"/>
@@ -172,42 +172,22 @@
         <!-- Password Field -->
         <div class="space-y-xs">
           <div class="flex justify-between items-end">
-            <label class="font-label-md text-primary uppercase">Password</label>
-            <a class="font-label-md text-secondary hover:underline" href="#">Forgot Password?</a>
+            <label class="font-label-md text-primary uppercase">Contraseña</label>
+            <a class="font-label-md text-secondary hover:underline" href="#">¿Has olvidado tu contraseña?</a>
           </div>
           <div class="relative border border-outline-variant mechanical-focus transition-all group">
             <span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary">lock</span>
             <input class="w-full py-md pl-[48px] pr-md bg-transparent border-none focus:ring-0 font-mono-data text-body-md" placeholder="••••••••" type="password"/>
           </div>
         </div>
-        <!-- Remember Me -->
-        <div class="flex items-center space-x-sm">
-          <input class="w-4 h-4 text-secondary border-outline-variant rounded-none focus:ring-secondary" id="remember" type="checkbox"/>
-          <label class="font-body-md text-on-surface-variant select-none" for="remember">Remember this device</label>
-        </div>
         <!-- Primary Action -->
         <button class="w-full bg-[#f97316] hover:bg-secondary text-on-primary font-display font-bold text-body-lg py-md px-lg transition-colors flex items-center justify-center space-x-sm group active:scale-[0.98]">
-<span>ENTER DASHBOARD</span>
+<span>ENTRAR AL PANEL DE CONTROL</span>
 <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
 </button>
       </form>
     </div>
-    <!-- Footer Info -->
-    <div class="mt-lg flex flex-col items-center space-y-md">
-      <div class="flex items-center space-x-lg text-on-surface-variant font-label-md">
-        <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
-        <span class="w-1 h-1 bg-outline-variant rounded-full"></span>
-        <a class="hover:text-primary transition-colors" href="#">Service Terms</a>
-        <span class="w-1 h-1 bg-outline-variant rounded-full"></span>
-        <a class="hover:text-primary transition-colors" href="#">System Status</a>
-      </div>
-      <!-- Contextual Image Placeholder (Simulated industrial texture/background element) -->
-      <div class="w-full h-1 bg-surface-variant mt-xl relative overflow-hidden">
-        <div class="absolute inset-0 bg-secondary w-1/4 animate-[slide_3s_infinite_linear]"></div>
-      </div>
-      <p class="font-label-md text-on-surface-variant opacity-50 uppercase tracking-widest mt-md">v2.4.0 Stable Build
-      </p>
-    </div>
+    
   </main>
   <style>
     @keyframes slide {
@@ -230,7 +210,7 @@
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
-                <span class="ml-2 uppercase">Authenticating...</span>
+                <span class="ml-2 uppercase">Autenticación...</span>
             `;
             setTimeout(() => {
                 btn.innerHTML = originalContent;

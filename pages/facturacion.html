@@ -1,14 +1,42 @@
 <!DOCTYPE html>
 
-<html class="light" lang="es"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Facturación - AUTO-PRECISION Workshop OS</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Facturación - AUTO-PRECISION Workshop OS</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+    <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
             theme: {
@@ -100,334 +128,277 @@
             },
         }
     </script>
-<style>
-        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            vertical-align: middle;
-        }
-        .sidebar-active {
-            box-shadow: inset 4px 0 0 0 #fd761a;
-        }
-        .zebra-table tr:nth-child(even) {
-            background-color: #f8fafc;
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 10px;
-        }
-    </style>
 </head>
-<body class="bg-background text-on-background">
-<!-- SideNavBar -->
-<aside class="fixed left-0 top-0 h-screen w-[240px] bg-surface border-r border-outline-variant flex flex-col h-full py-lg z-50">
-<div class="px-md mb-xl">
-<h1 class="font-display text-display text-primary uppercase tracking-tight leading-none">AUTO-PRECISION</h1>
-<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Service Center</p>
-</div>
-<nav class="flex-1 space-y-1">
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
-<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
-<span class="font-label-md text-label-md">Dashboard</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
-<span class="material-symbols-outlined" data-icon="groups">groups</span>
-<span class="font-label-md text-label-md">Clientes</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
-<span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
-<span class="font-label-md text-label-md">Vehículos</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
-<span class="material-symbols-outlined" data-icon="build_circle">build_circle</span>
-<span class="font-label-md text-label-md">OT</span>
-</a>
-<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors" href="#">
-<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
-<span class="font-label-md text-label-md">Inventario</span>
-</a>
-<!-- Active Tab: Facturación -->
-<a class="flex items-center gap-md px-md py-sm bg-secondary-container text-on-secondary-container border-l-4 border-secondary opacity-90 scale-[0.99] duration-150" href="#">
-<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
-<span class="font-label-md text-label-md">Facturación</span>
-</a>
-</nav>
-<div class="mt-auto px-md">
-<button class="w-full bg-secondary text-on-secondary py-sm font-bold uppercase text-label-md rounded-lg flex items-center justify-center gap-xs hover:opacity-90 transition-all">
-<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
-                New Work Order
-            </button>
-</div>
-</aside>
-<!-- TopNavBar -->
-<header class="fixed top-0 right-0 w-[calc(100%-240px)] h-16 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-lg z-40">
-<div class="flex items-center gap-md flex-1">
-<div class="relative w-full max-w-md">
-<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
-<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:ring-2 focus:ring-secondary focus:outline-none" placeholder="Buscar factura o cliente..." type="text"/>
-</div>
-</div>
-<div class="flex items-center gap-lg">
-<div class="flex items-center gap-md">
-<button class="text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
-<button class="text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined" data-icon="help">help</span></button>
-<button class="text-on-surface-variant hover:text-secondary transition-colors"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
-</div>
-<div class="h-8 w-[1px] bg-outline-variant"></div>
-<div class="flex items-center gap-sm">
-<div class="text-right hidden sm:block">
-<p class="font-label-md text-label-md text-primary">Admin User</p>
-<p class="text-[10px] text-on-surface-variant">Workshop Manager</p>
-</div>
-<img alt="User Profile" class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a mature business manager in a modern office setting. He is wearing a clean navy suit with a white shirt, looking confident and approachable. The background is a soft-focus workshop and office interior with high-key corporate lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqmhJ-xo1ssdCZDvMgRtqJCPbCzpDf_Oj_6GwuyTg07DsMRbyb8R3VYW01AdkhXV5G8zeZPJVB_ZDI4kk1AoQhZCVuSu57QQpjSE7RrI6XqjWfJoqB-2KWRndhniIy7npGZr8aT9_DOuUNtwopJvRhxPdcyyOFOR1Kwyk3NNTt7TI9BKE32FYkpcw3uzRyC2flI9khU7sf8DfRQNgZ_yueDQmvtEqHG30b50DJRswOrJKRrFg8eO7z8Hs_3Q2rb8mjH0FE7wOg2V8"/>
-</div>
-</div>
-</header>
-<!-- Main Content Canvas -->
-<main class="ml-[240px] pt-16 min-h-screen p-lg">
-<!-- Header & Stats -->
-<div class="flex justify-between items-end mb-xl">
-<div>
-<h2 class="font-headline-lg text-headline-lg text-primary">Panel de Facturación</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">Gestión de ingresos y documentos fiscales del taller.</p>
-</div>
-<button class="bg-primary text-on-primary px-lg py-sm flex items-center gap-sm font-bold uppercase text-label-md rounded hover:bg-primary-container transition-colors">
-<span class="material-symbols-outlined" data-icon="file_export">file_export</span>
-                Exportar Reporte
-            </button>
-</div>
-<!-- Metric Cards -->
-<div class="grid grid-cols-1 md:grid-cols-4 gap-md mb-xl">
-<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
-<div class="flex justify-between items-start mb-sm">
-<p class="font-label-md text-label-md text-on-surface-variant uppercase">Facturación Mes</p>
-<span class="material-symbols-outlined text-secondary opacity-50" data-icon="payments">payments</span>
-</div>
-<p class="font-display text-[28px] text-primary">$12,450.00</p>
-<p class="text-green-600 text-[12px] font-bold mt-xs flex items-center gap-xs">
-<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
-                    +8.2% vs mes anterior
-                </p>
-</div>
-<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
-<div class="flex justify-between items-start mb-sm">
-<p class="font-label-md text-label-md text-on-surface-variant uppercase">Pendiente de Cobro</p>
-<span class="material-symbols-outlined text-secondary opacity-50" data-icon="hourglass_empty">hourglass_empty</span>
-</div>
-<p class="font-display text-[28px] text-primary">$3,120.00</p>
-<p class="text-on-surface-variant text-[12px] mt-xs">12 Facturas pendientes</p>
-</div>
-<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
-<div class="flex justify-between items-start mb-sm">
-<p class="font-label-md text-label-md text-on-surface-variant uppercase">OTs por Facturar</p>
-<span class="material-symbols-outlined text-secondary opacity-50" data-icon="assignment_late">assignment_late</span>
-</div>
-<p class="font-display text-[28px] text-primary">5</p>
-<p class="text-secondary text-[12px] font-bold mt-xs">Requieren atención</p>
-</div>
-<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
-<div class="flex justify-between items-start mb-sm">
-<p class="font-label-md text-label-md text-on-surface-variant uppercase">Promedio Ticket</p>
-<span class="material-symbols-outlined text-secondary opacity-50" data-icon="receipt">receipt</span>
-</div>
-<p class="font-display text-[28px] text-primary">$415.00</p>
-<p class="text-on-surface-variant text-[12px] mt-xs">Basado en últimos 30 días</p>
-</div>
-</div>
-<!-- Table Container -->
-<section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-sm">
-<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
-<h3 class="font-headline-md text-headline-md text-primary">Registro de Invoices</h3>
-<div class="flex gap-sm">
-<select class="bg-surface border border-outline-variant text-label-md px-sm py-1 rounded focus:ring-1 focus:ring-secondary">
-<option>Todos los Estados</option>
-<option>Paid</option>
-<option>Pending</option>
-</select>
-<select class="bg-surface border border-outline-variant text-label-md px-sm py-1 rounded focus:ring-1 focus:ring-secondary">
-<option>Este Mes</option>
-<option>Últimos 3 Meses</option>
-</select>
-</div>
-</div>
-<div class="overflow-x-auto">
-<table class="w-full text-left border-collapse zebra-table">
-<thead>
-<tr class="bg-surface-container-low border-b border-outline-variant">
-<th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider">N° Factura</th>
-<th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider">OT Vinculada</th>
-<th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider">Cliente</th>
-<th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider">Fecha</th>
-<th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider">Total</th>
-<th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider">Estado de Pago</th>
-<th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider text-right">Acciones</th>
-</tr>
-</thead>
-<tbody class="text-body-md font-body-md">
-<!-- Row 1: Paid -->
-<tr class="border-b border-outline-variant hover:bg-blue-50/30 transition-colors">
-<td class="px-lg py-sm font-mono-data">FAC-2023-0891</td>
-<td class="px-lg py-sm text-secondary font-bold">OT-5521</td>
-<td class="px-lg py-sm">Carlos Mendizabal</td>
-<td class="px-lg py-sm">15/10/2023</td>
-<td class="px-lg py-sm font-bold">$1,245.50</td>
-<td class="px-lg py-sm">
-<span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-sm uppercase">Paid</span>
-</td>
-<td class="px-lg py-sm text-right">
-<button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
-<button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="print">print</span></button>
-</td>
-</tr>
-<!-- Row 2: Pending -->
-<tr class="border-b border-outline-variant hover:bg-blue-50/30 transition-colors">
-<td class="px-lg py-sm font-mono-data">FAC-2023-0892</td>
-<td class="px-lg py-sm text-secondary font-bold">OT-5524</td>
-<td class="px-lg py-sm">Mecánica Express S.A.</td>
-<td class="px-lg py-sm">14/10/2023</td>
-<td class="px-lg py-sm font-bold">$432.00</td>
-<td class="px-lg py-sm">
-<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-sm uppercase">Pending</span>
-</td>
-<td class="px-lg py-sm text-right">
-<button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
-<button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="send">send</span></button>
-</td>
-</tr>
-<!-- Row 3: Paid -->
-<tr class="border-b border-outline-variant hover:bg-blue-50/30 transition-colors">
-<td class="px-lg py-sm font-mono-data">FAC-2023-0893</td>
-<td class="px-lg py-sm text-secondary font-bold">OT-5526</td>
-<td class="px-lg py-sm">Julia Thompson</td>
-<td class="px-lg py-sm">14/10/2023</td>
-<td class="px-lg py-sm font-bold">$125.00</td>
-<td class="px-lg py-sm">
-<span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-sm uppercase">Paid</span>
-</td>
-<td class="px-lg py-sm text-right">
-<button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
-<button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="print">print</span></button>
-</td>
-</tr>
-<!-- Row 4: Pending -->
-<tr class="border-b border-outline-variant hover:bg-blue-50/30 transition-colors">
-<td class="px-lg py-sm font-mono-data">FAC-2023-0894</td>
-<td class="px-lg py-sm text-secondary font-bold">OT-5529</td>
-<td class="px-lg py-sm">Roberto Villalta</td>
-<td class="px-lg py-sm">13/10/2023</td>
-<td class="px-lg py-sm font-bold">$2,890.75</td>
-<td class="px-lg py-sm">
-<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-sm uppercase">Pending</span>
-</td>
-<td class="px-lg py-sm text-right">
-<button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
-<button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="send">send</span></button>
-</td>
-</tr>
-<!-- Row 5: Paid -->
-<tr class="border-b border-outline-variant hover:bg-blue-50/30 transition-colors">
-<td class="px-lg py-sm font-mono-data">FAC-2023-0895</td>
-<td class="px-lg py-sm text-secondary font-bold">OT-5530</td>
-<td class="px-lg py-sm">Logística Global Corp</td>
-<td class="px-lg py-sm">12/10/2023</td>
-<td class="px-lg py-sm font-bold">$89.00</td>
-<td class="px-lg py-sm">
-<span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-sm uppercase">Paid</span>
-</td>
-<td class="px-lg py-sm text-right">
-<button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
-<button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="print">print</span></button>
-</td>
-</tr>
-<!-- Row 6: Paid -->
-<tr class="border-b border-outline-variant hover:bg-blue-50/30 transition-colors">
-<td class="px-lg py-sm font-mono-data">FAC-2023-0896</td>
-<td class="px-lg py-sm text-secondary font-bold">OT-5532</td>
-<td class="px-lg py-sm">Sandra Lopez</td>
-<td class="px-lg py-sm">12/10/2023</td>
-<td class="px-lg py-sm font-bold">$1,560.00</td>
-<td class="px-lg py-sm">
-<span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-sm uppercase">Paid</span>
-</td>
-<td class="px-lg py-sm text-right">
-<button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
-<button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="print">print</span></button>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
-<span class="text-label-md font-label-md text-on-surface-variant">Mostrando 6 de 142 facturas</span>
-<div class="flex gap-xs">
-<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span></button>
-<button class="w-8 h-8 flex items-center justify-center rounded border border-secondary bg-secondary text-on-secondary text-label-md">1</button>
-<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface hover:bg-surface-container-high text-label-md">2</button>
-<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface hover:bg-surface-container-high text-label-md">3</button>
-<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button>
-</div>
-</div>
-</section>
-<!-- Secondary Info & Recent Actions Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-xl mt-xl">
-<!-- Left: Method Distribution -->
-<div class="lg:col-span-1 bg-surface-container-lowest border border-outline-variant p-lg rounded-lg">
-<h4 class="font-headline-md text-headline-md text-primary mb-md">Métodos de Pago</h4>
-<div class="space-y-md">
-<div class="flex justify-between items-center">
-<span class="text-body-md font-body-md text-on-surface-variant">Transferencia Bancaria</span>
-<span class="text-label-md font-bold text-primary">65%</span>
-</div>
-<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-primary h-full" style="width: 65%"></div>
-</div>
-<div class="flex justify-between items-center">
-<span class="text-body-md font-body-md text-on-surface-variant">Tarjeta de Crédito</span>
-<span class="text-label-md font-bold text-primary">25%</span>
-</div>
-<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-secondary h-full" style="width: 25%"></div>
-</div>
-<div class="flex justify-between items-center">
-<span class="text-body-md font-body-md text-on-surface-variant">Efectivo</span>
-<span class="text-label-md font-bold text-primary">10%</span>
-</div>
-<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-slate-400 h-full" style="width: 10%"></div>
-</div>
-</div>
-</div>
-<!-- Right: Quick Export Assets -->
-<div class="lg:col-span-2 bg-primary-container text-on-primary-container p-lg rounded-lg relative overflow-hidden flex flex-col justify-center">
-<div class="relative z-10 max-w-lg">
-<h4 class="font-headline-lg text-headline-lg text-white mb-sm">Reporte de Auditoría</h4>
-<p class="text-on-primary-container opacity-80 mb-lg">Genera el archivo consolidado de facturación para el cierre contable mensual con un solo click. Incluye conciliación bancaria y estados de OT.</p>
-<div class="flex gap-md">
-<button class="bg-secondary text-on-secondary px-lg py-sm font-bold uppercase text-label-md rounded flex items-center gap-xs hover:scale-105 transition-transform">
-<span class="material-symbols-outlined" data-icon="download">download</span>
-                            Bajar Excel
-                        </button>
-<button class="bg-white/10 text-white border border-white/20 px-lg py-sm font-bold uppercase text-label-md rounded hover:bg-white/20 transition-colors">
-                            Programar Envío
-                        </button>
-</div>
-</div>
-<!-- Abstract visual element -->
-<div class="absolute right-[-50px] top-[-50px] w-64 h-64 bg-secondary rounded-full opacity-10 blur-3xl"></div>
-<div class="absolute right-0 bottom-0 p-lg opacity-20">
-<span class="material-symbols-outlined text-[120px]" data-icon="auto_graph">auto_graph</span>
-</div>
-</div>
-</div>
-</main>
-<!-- Simple Tooltip Script for Micro-interactions -->
-<script>
+
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+    <!-- SideNavBar -->
+    <aside
+        class="fixed left-0 top-0 h-screen w-[240px] bg-surface border-r border-outline-variant flex flex-col h-full py-lg z-50">
+        <div class="px-md mb-xl">
+            <h1 class="font-display text-display text-primary uppercase tracking-tight leading-none">AUTO-PRECISION</h1>
+            <p class="font-label-md text-label-md text-on-surface-variant mt-xs">Service Center</p>
+        </div>
+        <nav class="flex-grow space-y-xs px-sm">
+            <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                href="./dashboard.html">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span class="font-label-md text-label-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                href="./gestion_de_clientes.html">
+                <span class="material-symbols-outlined" data-icon="groups">groups</span>
+                <span class="font-label-md text-label-md">Clientes</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                href="./vehiculos.html">
+                <span class="material-symbols-outlined" data-icon="directions_car">directions_car</span>
+                <span class="font-label-md text-label-md">Vehículos</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                href="./ordenes_de_trabajo.html">
+                <span class="material-symbols-outlined" data-icon="build_circle">build_circle</span>
+                <span class="font-label-md text-label-md">OT</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                href="./inventario_de_repuestos.html">
+                <span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                <span class="font-label-md text-label-md">Inventario</span>
+            </a>
+            <a class="flex items-center gap-md px-md py-sm bg-secondary-container text-on-secondary-container border-l-4 border-secondary hover:bg-surface-container-high transition-colors opacity-90 scale-[0.99] duration-150"
+                href="./facturacion.html">
+                <span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+                <span class="font-label-md text-label-md">Facturación</span>
+            </a>
+        </nav>
+    </aside>
+    <!-- TopNavBar -->
+      <header
+        class="fixed top-0 right-0 w-[calc(100%-240px)] h-16 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-lg z-40">
+        <div class="flex items-center gap-lg flex-1">
+            <span class="font-headline-lg text-headline-lg font-bold text-primary">Workshop OS</span>
+            <div
+                class="relative w-full max-w-md mechanical-focus border border-outline-variant rounded-lg bg-surface flex items-center px-sm py-1.5">
+                <span class="material-symbols-outlined text-on-surface-variant">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-body-md w-full px-xs" placeholder="Buscar cliente por nombre o placa..." type="text"/>
+            </div>
+        </div>
+        <div class="flex items-center gap-md ml-lg">
+            <button class="p-sm hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+            <button class="p-sm hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+            <button class="p-sm hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+            <div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden ml-sm border border-outline">
+                <img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ_2zZfif8C_D6hmmWiKwIRDTFg-Lr6gdKpNfZoqgdUdT1rYCxxhrx-dDf4W9_NYDNaCl9UetrzcnkGt1JRjI1kcMCqcnSyLarl6FHdzrzCsRCiiVHJD2-bdEyBUqSbqsmU7pqxHnXPLbc1H6nVnlv76q5wrtM0e97KZ_niTq8PsV7DKw-MqTWmNjT9nRkE9dz1CtUQjPJQLVFXebUdSesUpJYJXJ_qenTMvkhP-1eVRDL9H7Qw5yLIvaZWDLVy3wWxqRvXXEKYBg"/>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Canvas -->
+    <main class="pl-[240px] pt-16 min-h-screen">
+        <div class="p-lg max-w-container-max mx-auto">
+            <!-- Header & Stats -->
+            <div class="flex justify-between items-end mb-xl">
+                <div>
+                    <h2 class="font-headline-lg text-headline-lg text-primary">Panel de Facturación</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Gestión de ingresos y documentos fiscales
+                        del taller.</p>
+                </div>
+                <button class="bg-primary text-on-primary px-lg py-sm flex items-center gap-sm font-bold uppercase text-label-md rounded hover:bg-primary-container transition-colors">
+    <span class="material-symbols-outlined" data-icon="file_export">file_export</span>
+                    Exportar Reporte
+                </button>
+            </div>
+            <!-- Metric Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-md mb-xl">
+                <div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
+                    <div class="flex justify-between items-start mb-sm">
+                        <p class="font-label-md text-label-md text-on-surface-variant uppercase">Facturación Mes</p>
+                        <span class="material-symbols-outlined text-secondary opacity-50" data-icon="payments">payments</span>
+                    </div>
+                    <p class="font-display text-[28px] text-primary">$12.450.000</p>
+                    <p class="text-green-600 text-[12px] font-bold mt-xs flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+                        +8.2% vs mes anterior
+                    </p>
+                </div>
+                <div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
+                    <div class="flex justify-between items-start mb-sm">
+                        <p class="font-label-md text-label-md text-on-surface-variant uppercase">Pendiente de Cobro</p>
+                        <span class="material-symbols-outlined text-secondary opacity-50" data-icon="hourglass_empty">hourglass_empty</span>
+                    </div>
+                    <p class="font-display text-[28px] text-primary">$3.120.000</p>
+                    <p class="text-on-surface-variant text-[12px] mt-xs">12 Facturas pendientes</p>
+                </div>
+                <div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
+                    <div class="flex justify-between items-start mb-sm">
+                        <p class="font-label-md text-label-md text-on-surface-variant uppercase">OTs por Facturar</p>
+                        <span class="material-symbols-outlined text-secondary opacity-50" data-icon="assignment_late">assignment_late</span>
+                    </div>
+                    <p class="font-display text-[28px] text-primary">5</p>
+                    <p class="text-secondary text-[12px] font-bold mt-xs">Requieren atención</p>
+                </div>
+                <div class="bg-surface-container-lowest border border-outline-variant p-md rounded-lg">
+                    <div class="flex justify-between items-start mb-sm">
+                        <p class="font-label-md text-label-md text-on-surface-variant uppercase">Promedio Ticket</p>
+                        <span class="material-symbols-outlined text-secondary opacity-50" data-icon="receipt">receipt</span>
+                    </div>
+                    <p class="font-display text-[28px] text-primary">$415.000</p>
+                    <p class="text-on-surface-variant text-[12px] mt-xs">Basado en últimos 30 días</p>
+                </div>
+            </div>
+            <!-- Table Container -->
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden shadow-sm">
+                <div
+                    class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+                    <h3 class="font-headline-md text-headline-md text-primary">Registro de Invoices</h3>
+                    <div class="flex gap-sm">
+                        <select class="bg-surface border border-outline-variant text-label-md px-sm py-1 rounded focus:ring-1 focus:ring-secondary">
+    <option>Todos los Estados</option>
+    <option>Paid</option>
+    <option>Pending</option>
+    </select>
+                        <select class="bg-surface border border-outline-variant text-label-md px-sm py-1 rounded focus:ring-1 focus:ring-secondary">
+    <option>Este Mes</option>
+    <option>Últimos 3 Meses</option>
+    </select>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse zebra-table">
+                        <thead>
+                            <tr class="bg-surface-container-low border-b border-outline-variant">
+                                <th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider">N°
+                                    Factura</th>
+                                <th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider">OT
+                                    Vinculada</th>
+                                <th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider">
+                                    Cliente</th>
+                                <th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider">
+                                    Fecha</th>
+                                <th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider">
+                                    Total</th>
+                                <th class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider">
+                                    Estado de Pago</th>
+                                <th
+                                    class="px-lg py-md font-label-md text-label-md text-primary uppercase tracking-wider text-right">
+                                    Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-body-md font-body-md">
+                            <!-- Row 1: Paid -->
+                            <tr class="border-b border-outline-variant hover:bg-blue-50/30 transition-colors">
+                                <td class="px-lg py-sm font-mono-data">FAC-2023-0891</td>
+                                <td class="px-lg py-sm text-secondary font-bold">OT-5521</td>
+                                <td class="px-lg py-sm">Carlos Mendizabal</td>
+                                <td class="px-lg py-sm">15/10/2023</td>
+                                <td class="px-lg py-sm font-bold">$1.245.500</td>
+                                <td class="px-lg py-sm">
+                                    <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-sm uppercase">Paid</span>
+                                </td>
+                                <td class="px-lg py-sm text-right">
+                                    <button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+                                    <button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="print">print</span></button>
+                                </td>
+                            </tr>
+                            <!-- Row 2: Pending -->
+                            <tr class="border-b border-outline-variant hover:bg-blue-50/30 transition-colors">
+                                <td class="px-lg py-sm font-mono-data">FAC-2023-0892</td>
+                                <td class="px-lg py-sm text-secondary font-bold">OT-5524</td>
+                                <td class="px-lg py-sm">Mecánica Express S.A.</td>
+                                <td class="px-lg py-sm">14/10/2023</td>
+                                <td class="px-lg py-sm font-bold">$432.000</td>
+                                <td class="px-lg py-sm">
+                                    <span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-sm uppercase">Pending</span>
+                                </td>
+                                <td class="px-lg py-sm text-right">
+                                    <button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+                                    <button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="send">send</span></button>
+                                </td>
+                            </tr>
+                            <!-- Row 3: Paid -->
+                            <tr class="border-b border-outline-variant hover:bg-blue-50/30 transition-colors">
+                                <td class="px-lg py-sm font-mono-data">FAC-2023-0893</td>
+                                <td class="px-lg py-sm text-secondary font-bold">OT-5526</td>
+                                <td class="px-lg py-sm">Julia Thompson</td>
+                                <td class="px-lg py-sm">14/10/2023</td>
+                                <td class="px-lg py-sm font-bold">$125.000</td>
+                                <td class="px-lg py-sm">
+                                    <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-sm uppercase">Paid</span>
+                                </td>
+                                <td class="px-lg py-sm text-right">
+                                    <button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+                                    <button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="print">print</span></button>
+                                </td>
+                            </tr>
+                            <!-- Row 4: Pending -->
+                            <tr class="border-b border-outline-variant hover:bg-blue-50/30 transition-colors">
+                                <td class="px-lg py-sm font-mono-data">FAC-2023-0894</td>
+                                <td class="px-lg py-sm text-secondary font-bold">OT-5529</td>
+                                <td class="px-lg py-sm">Roberto Villalta</td>
+                                <td class="px-lg py-sm">13/10/2023</td>
+                                <td class="px-lg py-sm font-bold">$2.890.750</td>
+                                <td class="px-lg py-sm">
+                                    <span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-sm uppercase">Pending</span>
+                                </td>
+                                <td class="px-lg py-sm text-right">
+                                    <button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+                                    <button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="send">send</span></button>
+                                </td>
+                            </tr>
+                            <!-- Row 5: Paid -->
+                            <tr class="border-b border-outline-variant hover:bg-blue-50/30 transition-colors">
+                                <td class="px-lg py-sm font-mono-data">FAC-2023-0895</td>
+                                <td class="px-lg py-sm text-secondary font-bold">OT-5530</td>
+                                <td class="px-lg py-sm">Logística Global Corp</td>
+                                <td class="px-lg py-sm">12/10/2023</td>
+                                <td class="px-lg py-sm font-bold">$89.000</td>
+                                <td class="px-lg py-sm">
+                                    <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-sm uppercase">Paid</span>
+                                </td>
+                                <td class="px-lg py-sm text-right">
+                                    <button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+                                    <button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="print">print</span></button>
+                                </td>
+                            </tr>
+                            <!-- Row 6: Paid -->
+                            <tr class="border-b border-outline-variant hover:bg-blue-50/30 transition-colors">
+                                <td class="px-lg py-sm font-mono-data">FAC-2023-0896</td>
+                                <td class="px-lg py-sm text-secondary font-bold">OT-5532</td>
+                                <td class="px-lg py-sm">Sandra Lopez</td>
+                                <td class="px-lg py-sm">12/10/2023</td>
+                                <td class="px-lg py-sm font-bold">$1.560.000</td>
+                                <td class="px-lg py-sm">
+                                    <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-sm uppercase">Paid</span>
+                                </td>
+                                <td class="px-lg py-sm text-right">
+                                    <button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span></button>
+                                    <button class="text-on-surface-variant hover:text-primary mx-1"><span class="material-symbols-outlined text-[20px]" data-icon="print">print</span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div
+                    class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+                    <span class="text-label-md font-label-md text-on-surface-variant">Mostrando 6 de 142 facturas</span>
+                    <div class="flex gap-xs">
+                        <button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span></button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded border border-secondary bg-secondary text-on-secondary text-label-md">1</button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface hover:bg-surface-container-high text-label-md">2</button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface hover:bg-surface-container-high text-label-md">3</button>
+                        <button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant bg-surface hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span></button>
+                    </div>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+    <!-- Simple Tooltip Script for Micro-interactions -->
+    <script>
         // Simple row highlight effect toggle
         const rows = document.querySelectorAll('tbody tr');
         rows.forEach(row => {
@@ -448,4 +419,6 @@
             searchInput.parentElement.classList.remove('ring-2', 'ring-secondary/20');
         });
     </script>
-</body></html>
+</body>
+
+</html>
