@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Automotriz - Inicio</title>
+</head>
+<body>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            checkSession();
+        });
+
+        function checkSession() {
+            const sessionData = sessionStorage.getItem('userSession');
+            const authContainer = document.getElementById('auth-container');
+            const dashboardContainer = document.getElementById('dashboard-container');
+
+            if (sessionData) {
+                window.location.href = './pages/dashboard.html'
+            } else {
+                window.location.href = './pages/login.html'
+            }
+        }
+    </script>
+</body>
+</html>
